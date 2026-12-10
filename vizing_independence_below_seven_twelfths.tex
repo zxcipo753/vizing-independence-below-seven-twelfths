@@ -1,0 +1,807 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.06in,top=.97in,bottom=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,
+  pdftitle={An independence bound below seven twelfths for edge-chromatic critical graphs},
+  pdfauthor={Peiwei Wu and Qian Peng}]{hyperref}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\miss}{\overline\varphi}
+\newcommand{\EE}{E_W}
+\newcommand{\rstar}{\rho_*}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\mref}[2]{\href{https://doi.org/#1}{#2}}
+\title{An independence bound below seven twelfths\\
+for edge-chromatic critical graphs}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every finite simple connected edge-$\Delta$-critical graph of order
+$n$ and maximum degree $\Delta\ge3$ has independence number strictly less than
+$20371n/35001$. The bound is uniform in $\Delta$ and allows vertices of degree
+two. For an independent set $I$ with complement $W$, we count the two-edge
+paths from its degree-two vertices. When $\Delta\ge9$, at most five such paths
+end at any vertex of $I$, and the other paths can be charged to edges of
+$G[W]$. The resulting inequality, together with neighborhood bounds for
+critical edge colorings, gives a discharging proof with an exact rational
+calculation for $3\le\Delta\le319$ and an analytic estimate for larger degrees.
+\end{abstract}
+
+\section{Introduction}
+A graph is \emph{edge-$\Delta$-critical} if its maximum degree is $\Delta$, it
+requires $\Delta+1$ colors for a proper edge coloring, and deleting any edge
+leaves a graph that admits a $\Delta$-edge-coloring. All graphs below are
+finite, simple and connected. Write $n=|V(G)|$ and let $\alpha(G)$ denote the
+maximum size of an independent vertex set. Vizing introduced edge-critical graphs in \cite{v65}. His independence
+number conjecture \cite{v68} asks whether $\alpha(G)\le n/2$ for every
+such graph. Even the unrestricted cases of maximum degree $3,4,5,6$
+remain open. For maximum degree two the critical graphs are odd cycles.
+
+\begin{theorem}\label{main}
+If $G$ is edge-$\Delta$-critical and $\Delta=\Delta(G)\ge3$, then
+\[
+  \frac{\alpha(G)}{n}<\frac{20371}{35001}
+  <\frac{39}{67}<\frac7{12}<\frac{10}{17}<\frac35 .
+\]
+\end{theorem}
+
+The coefficient is approximately $0.582012$. The point of the theorem is the
+simultaneous bound at every maximum degree, without a minimum-degree
+hypothesis. To place it among earlier results, write $D=\Delta$ and
+$w_D=(3D-2)/(5D-2)$. Brinkmann, Choudum, Gr\"unewald and Steffen
+\cite{bcgs} proved $\alpha(G)<2n/3$ and obtained sharper bounds at small
+maximum degrees. Woodall \cite{wood11} proved the strict inequality
+$\alpha(G)<w_Dn$. The numbers $w_D$ increase to $3/5$, with $w_{10}=7/12$.
+Cao and Chen \cite{cc20} proved, without restricting the minimum degree,
+that $\alpha(G)/n\le 1/2+o_D(1)$. Consequently there was already a universal
+constant below $3/5$, obtained by taking $7/12$ above a sufficiently large
+threshold $D_0$ and $w_{D_0-1}$ below it. To our knowledge,
+Theorem~\ref{main} gives the first explicit all-degree coefficient strictly
+below $7/12$.
+
+Several results improve these estimates in specific ranges. Luo and Zhao
+\cite{lz06} proved the half bound for $D\ge n/2$. Their later
+papers \cite{lz09,lz11} sharpened the estimates for $7\le D\le19$ and
+gave $\alpha(G)<(5D-6)n/(8D-6)$ for $D\ge6$. Miao \cite{miao}
+obtained $\alpha(G)\le w_Dn$ for $D=11,12$ and
+$\alpha(G)\le (11D-30)n/(17D-30)$ for $13\le D\le29$. Pang, Miao, Song and Miao \cite{pang} incorporated the
+number $n_2$ of degree-two vertices. For example, their coefficient is
+$(3D-3)/(5D-3)$ when $D\ge5$ and $n_2\le2(D-1)$.
+Cao, Chen, Jing and Shan \cite{ccjs} proved $\alpha(G)<7n/12$ for
+$d=3$ and $\alpha(G)<4n/7$ for $d=4$, assuming $\delta(G)\ge d$ and
+$D\ge (d+1)^{(9d+23)/2}$. Qi, Zhao and Miao \cite{qi} also exclude degree-two
+vertices in their bounds for $3\le D\le9$.
+
+Gr\"unewald and Steffen constructed critical graphs of even order \cite{gs99}
+and proved the half bound for overfull critical graphs \cite{gs04}.
+An overfull graph has more than $D\lfloor n/2\rfloor$ edges.
+Steffen \cite{steffen} connected the conjecture at a fixed maximum degree to
+restricted classes of critical graphs. More recently, Chen, Folz and Shan
+\cite[Corollary 12.1]{cfs} proved $\alpha(G)\le(n-1)/2$ for every fixed
+$0<c<1$, all sufficiently large $n$, and $D\ge n/(5-c)$.
+At the opposite end of the degree range, Chen and Shan \cite{cs} characterized
+the $3$-critical graphs with no overfull subgraph. Their description allows
+independent edges to be deleted from a snark, an operation that can enlarge
+an independent set.
+
+Our argument starts with an independent set $I$ and its complement $W$.
+A vertex of degree two in $I$ has two neighbors of degree $D$. Each of these
+neighbors leads to $D-1$ further vertices, but those second neighbors can
+repeat. Section~\ref{paths} bounds their multiplicities using critical edge
+colorings. The bound pays for the degree-two vertices in a discharging
+argument in Sections~\ref{receipts}--\ref{tail}. The equality
+calculation at $(D,d(x))=(18,10)$ explains the fraction in
+Theorem~\ref{main}. Section~\ref{matching} gives a separate consequence for
+subcubic graphs.
+
+\section{Coloring lemmas}\label{inputs}
+Fix an independent set $I$, put $W=V(G)\setminus I$ and
+$\EE=e(G[W])$, and let $I_j=\{x\in I:d(x)=j\}$. We may assume $I$ is
+nonempty. The graph is not bipartite, by K\H{o}nig's line-coloring theorem,
+so $\EE>0$. Call a vertex of degree $D$ \emph{full}. All degrees refer to $G$.
+For a proper coloring $\varphi$ of $G-xy$ with colors in $[D]=\{1,\ldots,D\}$,
+write $\miss(v)$ for the colors missing at $v$.
+The sets $\miss(x)$ and $\miss(y)$ are disjoint, since a shared color would
+extend the coloring. A set of vertices is \emph{elementary} if its missing
+color sets are pairwise disjoint.
+
+\paragraph{Neighbors of a critical edge.}
+Vizing's adjacency lemma \cite{v65} says that $y$ has at least $D-d(x)+1$
+full neighbors other than $x$. In particular $d(x)+d(y)\ge D+2$ and
+$\delta(G)\ge2$. By the elementary-fan lemma \cite[Lemma 2.2]{ccs}, the three vertices
+$y,x,v$ are elementary whenever the color on $yv$ is missing at $x$. Thus $v$ sees all the colors missing
+at $x$ or $y$ and $d(v)\ge D-d(x)+2$.
+
+For $x$ of degree $k$ and $y\in N(x)$, put
+\[
+ \sigma_q(x,y)=\abs{\{v\in N(y)\setminus\{x\}:d(v)\ge q\}},
+ \qquad \sigma_y=\sigma_{2D-k-d(y)+2}(x,y).
+\]
+Woodall's two-neighbor lemma \cite{wood07} gives at least $D-\sigma_y$
+vertices $z\in N(x)\setminus\{y\}$ with $\sigma_z\ge2D-k-\sigma_y$.
+All degrees counted by $\sigma_y$ are at least $D-k+2$.
+Cao, Chen, Jiang, Liu and Lu \cite[Lemma 4 in the preprint]{ccjll} give
+a second estimate at a fixed real threshold. If $D/2<q\le D-k/2-2$,
+then at least $D-\sigma_q(x,y)-2$ other neighbors $z$ satisfy
+\[
+ \sigma_q(x,z)\ge 2D-k-\sigma_q(x,y)-4 .
+\]
+
+\paragraph{Bad colors and second neighborhoods.}
+A color is bad at $z$ at level $q$ if it is missing at $z$ or occurs on an
+edge joining $z$ to a vertex of degree less than $q$. In a coloring of
+$G-xy$, let $B$ be the colors present at $x$ that occur on edges from $y$
+to vertices of degree at least $q$. If $0<q<D$ and $k<D-q$, then for every
+colored spoke $xz$ whose color lies outside $B$, all bad colors at $z$ apart
+from $\varphi(xz)$ belong to $B$. The bad-color sets at these $z$ are pairwise
+disjoint \cite[Lemma 2.3 in the preprint]{ccjs}. Here $\varepsilon=1-q/D$. The original bad-color result is due to Cao and
+Chen \cite[Corollary 15 in the authors' manuscript]{ccfirst}.
+
+Cao and Chen \cite[Theorem 2 in the authors' manuscript]{cc20} also give a bound two steps beyond a
+colored edge. If $d(x)\le d$, $D\ge(d+1)(d+3)$ and $a\in\miss(x)$, let $v$
+be the vertex with $\varphi(yv)=a$. Then $d(v)\ge D-d+2$, and at most
+$2d^2-d-2$ vertices of $\bigcup_{s\in N(v)}N(s)$ have degree at most $d$. For $d=2$ this gives four distinct vertices when $D\ge15$.
+Counting paths also requires controlling the vertices reached twice.
+
+\paragraph{Forks and kites.}
+A Kierstead path starts with the uncolored edge, has distinct vertices, and
+each subsequent edge has a color missing at a vertex earlier than that
+edge's initial vertex. The following two implications are Lemmas 3.5 and
+3.4, respectively, of Cao, Chen and Shan \cite{ccs}. The fork goes back to Cao and Chen \cite[Proposition B in the authors'
+manuscript]{cc20}. Both implications also appear in \cite{over}. In Figure~\ref{fig:fork}, put
+$U=\miss(x)\cup\miss(y)$ for a coloring of $G-xy$. Write
+$\beta_i=\varphi(s_it_i)$.
+\begin{itemize}
+\item Suppose $\varphi(yv)\in\miss(x)$, $\varphi(vs_i)\in U$ and
+$\beta_i\in U\cap\miss(t_{3-i})$ for $i=1,2$. This fork forces
+$D<d(x)+d(t_1)+d(t_2)+1$.
+\item Add a distinct $c$ and the edges $xc,cv$. If $x,y,v,s_1,t_1$ and
+$y,x,c,v,s_2,t_2$ are Kierstead paths and $\beta_1=\beta_2$, then
+$\abs{\miss(t_1)\cap\miss(t_2)\cap U}\le4$.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.36cm,y=.75cm,line cap=round]
+\coordinate (x) at (0,0); \coordinate (y) at (1,-.55);
+\coordinate (c) at (1,.75); \coordinate (v) at (2,0);
+\coordinate (a) at (3.25,.68); \coordinate (b) at (3.25,-.68);
+\coordinate (t) at (4.42,.68); \coordinate (u) at (4.42,-.68);
+\draw[densely dashed] (x)--(y); \draw (y)--(v)--(a)--(t) (v)--(b)--(u);
+\draw[densely dotted,thick] (x)--(c)--(v);
+\foreach \p/\pos/\lab in {x/left/x,y/below/y,c/above/c,v/below/v,a/above/s_1,b/below/s_2,t/right/t_1,u/right/t_2}
+ {\fill (\p) circle (1.65pt) node[\pos=2pt] {$\lab$};}
+\node[below] at (3.86,.66) {$\scriptstyle\beta_1$};
+\node[above] at (3.86,-.66) {$\scriptstyle\beta_2$};
+\end{tikzpicture}
+\caption{The dashed edge $xy$ is uncolored. The fork uses the two branches
+at $v$. The dotted path through $c$ closes the four-cycle of the kite.}
+\label{fig:fork}
+\end{figure}
+
+\section{Counting two-edge paths}\label{paths}
+Two bipartite examples illustrate what the adjacency lemma and Woodall's
+two-neighbor lemma permit. First, take two blocks of $D$ vertices in $W$.
+For each block add $D-1$ vertices in $I$, all adjacent to the whole block.
+Pair the blocks by a matching of their indices and add one vertex in $I$
+adjacent to the two vertices of each pair. Then $|I|=3D-2$ and $|W|=2D$.
+To saturate $W$ by a matching, match $D-1$ vertices of each block to its
+full neighbors in $I$, leaving different indices in the two blocks, then
+use their distinct degree-two neighbors. Hence $\alpha/n=w_D$. The adjacency lemma is
+satisfied in both directions. At a vertex of $I$ every ordinary count
+$\sigma_y$ is $D-1$. At a vertex of $W$ the count is $1$ through its
+degree-two neighbor and $D-1$ through each full neighbor. These are precisely
+the counts required by Woodall's lemma.
+
+For a second example take $D=2m$ with $m\ge2$, and put $k=m+1$. Every
+vertex of $W$ is to have $m$ neighbors of degree $k$ in $I$ and $m$ of
+degree $D$ in $I$. To realize this, take $|W|$ divisible by $k$ and $D$.
+In each of $m$ layers partition $W$ into blocks of size $k$ and add a new
+vertex adjacent to each block. Repeat in $m$ further layers with block size
+$D$, using one new vertex per block in every layer. In any connected
+component the side ratio is $|I|/|W|=m/k+1/2$, by counting both types of
+edges. Every vertex in $I$ gives ordinary counts $D-1$, since the required
+threshold among its second neighbors is at most $k$. At a vertex in $W$ the
+counts through the two types are $k-1$ and $D-1$, respectively. Both local
+lemmas hold, and $|I|/n$ tends to $3/5$ while the minimum degree tends to
+infinity.
+
+\begin{proposition}\label{packing}
+For $D\ge9$ and every independent set $I$,
+\begin{equation}\label{pack2}
+  2(D-1)|I_2|\le5|I_D|+2\EE .
+\end{equation}
+\end{proposition}
+
+In the model attaining $w_D$, the local lemmas allow each full vertex of
+$I$ to receive paths from $D$ distinct degree-two vertices.
+The second model shows why increasing the minimum degree alone cannot
+give those lemmas a uniform margin below $3/5$. For a critical graph we
+will instead bound how often paths from low-degree vertices can meet at a
+common endpoint, starting with degree two.
+
+\begin{proof}
+Fix a path $x,y,v$ with $d(x)=2$. By the adjacency lemma, $y$ is full and $x$ is its only nonfull
+neighbor, so $d(v)=D$ as well. In any coloring of $G-xy$, the sole color present at $x$ must
+be the unique color missing at $y$. Thus $U=\miss(x)\cup\miss(y)=[D]$ and
+$\varphi(yv)\in\miss(x)$. This holds after every interchange of two colors
+on components of their alternating subgraph.
+
+\smallskip\noindent
+\emph{At most four distinct degree-two vertices can reach $v$ in two steps.}
+Suppose that, besides $x$, there are distinct $t_1,\ldots,t_4$ with
+paths $v,s_i,t_i$. Each $s_i$ is full and has only one nonfull neighbor.
+Thus the $s_i$ are distinct and none equals $y$. All vertices required by
+any two-branch fork in Figure~\ref{fig:fork} are distinct. The four terminals
+use at most eight colors. Choose $\delta$ missing at all of them
+and put $\gamma=\varphi(s_1t_1)$. Interchange $\gamma$ and $\delta$ on every
+two-color component except the one containing $t_1$. Each terminal
+originally seeing $\gamma$ is an endpoint of a path in these two colors.
+At most one other such terminal can be in the component of $t_1$.
+Consequently at least two of $t_2,t_3,t_4$ now miss $\gamma$.
+
+If either of their bottom edges has a color missing at $t_1$, its branch
+and the first branch form a forbidden fork, since $D\ge 2+2+2+1$.
+Otherwise both bottom edges have the second color $\gamma'$ at $t_1$.
+Choose $\delta'$ missing at these three terminals. They are endpoints in
+the $\gamma',\delta'$ subgraph, so the component of at least one of the two
+other terminals avoids $t_1$. Interchanging on that component puts
+$\delta'$ on its bottom edge, and that terminal still misses $\gamma$.
+This again gives the fork.
+
+\smallskip\noindent
+\emph{If $v\in I$ has at least three terminals in $I_2$, at most one reaches
+$v$ twice.} A terminal reaches $v$ twice exactly when both its neighbors
+are adjacent to $v$. Suppose $x$ and $t_1$ have this property and $t_2$
+is a third terminal. Rechoose $xy$ as the deleted edge at this $x$ and let
+$c$ be its other neighbor. Choose a branch to $t_2$ with bottom color
+$\beta$. If $\beta$ occurs at $t_1$, choose the branch to $t_1$ with the
+same bottom color. The two paths satisfy the kite hypotheses because $\varphi(xc)$ is missing at $y$,
+$\varphi(yv)$ is missing at $x$, and all later colors lie in $U$. The
+four intermediate vertices $y,c,s_1,s_2$ are distinct by the adjacency
+lemma, and they lie in $W$. The terminal missing sets share at least
+$D-4\ge5$ colors, contrary to the kite lemma. If $\beta$ is missing at
+$t_1$, at least one of the two colors at $t_1$ is missing at $t_2$, which
+has only one color besides $\beta$. Using the branch to $t_1$ of
+that color gives a forbidden fork.
+
+Count the paths from $I_2$ in both directions out of each initial vertex.
+There are $2(D-1)|I_2|$ choices of $x,y,v$. A full endpoint in $I$
+accounts for at most four paths if it has at most two terminals, and at most
+four terminals plus one repeated path otherwise. Every endpoint in $W$
+uses an oriented edge $yv$ of $G[W]$. Its tail $y$ determines $x$ uniquely.
+Summing gives \eqref{pack2}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{lemma}\label{smallpack}
+For $d\in\{3,4,5\}$ write $A_{3d}=\sum_{j=3}^d|I_j|$ and let $H_d$ be the
+number of vertices in $I$ of degree at least $D-d+2$. If
+$D\ge(d+1)(d+3)$, then
+\begin{equation}\label{packd}
+ (D-d+1)A_{3d}\le (2d^2-d-2)H_d+2(d-1)\EE,
+ \qquad (D-d+2)H_d\le D|W|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each counted $x$ choose one $y\in N(x)$ and one coloring of $G-xy$.
+At least $D-d+1$ colors missing at $x$ give distinct vertices $v$ on
+spokes at $y$. By the two-neighborhood theorem of Section~\ref{inputs},
+such a $v$ in $I$ contributes to $H_d$ and has at most $2d^2-d-2$
+possible starting vertices $x$. The choice of one $y$ per $x$ ensures that
+each pair $(x,v)$ occurs at most once. If $v\in W$, the oriented edge $yv$
+can serve at most $d-1$ different $x$, since $y$ has at least $D-d+1$
+full neighbors. This proves the first inequality. All edges incident to
+vertices counted by $H_d$ go into $W$, which proves the second.
+\end{proof}
+
+\section{Discharging at an independent vertex}\label{receipts}
+Give each vertex of $I$ one unit along each incident edge from $W$. The
+total initial payment is at most $D|W|-2\EE$. Each $y\in W$ can distribute
+a further $R>0$ units among its neighbors in $I$. An independent vertex of
+degree $k$ accepts at most $C_k$ from any one neighbor, where
+$R=C_2\ge C_3\ge\cdots\ge C_D=0$. At $y$, raise payments equally until
+they hit their caps or the budget is spent. Thus all caps are paid in full,
+or each recipient gets $\min(C_k,t)$ at a common level $t$ exhausting $R$.
+
+Fix $x\in I$ of degree $2\le k<D$. Each donor $y\in N(x)$ has at least
+$D-k+1$ full neighbors besides $x$. These use no budget, so $y$ pays $x$
+at least $\min(C_k,R/(k-1))$. More generally suppose at least $D-m$
+neighbors of $y$ other than $x$ have degree at least $Q$, where
+$1\le m\le k-1$ and $b=C_Q$. Of $D$ possible positions, reserve $D-k+1$
+full positions. At least $k-1-m$ further positions then cost at most $b$,
+and the remaining $m$, including $x$, cost at most $t$ each. Empty
+positions and neighbors in $W$ cost zero. If $x$ is uncapped the budget is
+exhausted and hence
+\begin{equation}\label{pay}
+ t\ge P_b(m):=\frac{R-(k-1-m)b}{m}
+      =b+\frac{R-(k-1)b}{m}.
+\end{equation}
+In all cases we may take the maximum with $R/(k-1)$ and then clip to $C_k$.
+
+\paragraph{Three reciprocal sums.}
+Put $m_y=D-\sigma(x,y)$, using one of the counts specified below,
+and $\eta=\sum_{y\in N(x)}1/m_y$. Write $u=\max_y m_y$.
+The adjacency lemma gives $1\le m_y\le k-1$. If at least $a$ neighbors have
+$m_y\le j\le u$, then $\eta\ge(k-a)/u+a/j$.
+
+\emph{Ordinary count.}
+Use $\sigma(x,y)=\sigma_y$, with common guaranteed degree $Q=D-k+2$.
+Woodall's lemma gives $a=u$ and $j=\min(u,k-u)$. In particular
+$\eta\ge (k-u)/u+u/(k-u)\ge2$.
+
+\emph{Generalized count.}
+Take $q=D-k/2-2>D/2$ and $Q=\lceil q\rceil$, and use $\sigma_q(x,y)$.
+The generalized pair lemma gives $a=(u-2)_+$ and
+$j=\min(u,k-u+4)$, where $z_+=\max(z,0)$. In particular
+$\eta\ge2k/(k+4)$. Indeed, for $u\ge2$ put $v=k-u+4$. The bound is at
+least $(v-2)/u+(u-2)/v=(k+4)(k+2)/(uv)-2$ and
+$uv\le(k+4)^2/4$. For $u=1$ it equals $k$.
+
+\emph{Bad-color count.}
+Suppose $Q=D-k>k$. Use $q=Q-1/4$ in the bad-color lemma. This gives
+$k<D-q$ and the integral degree threshold remains $Q$. Use $\sigma_Q(x,y)$
+and choose $y$ attaining $m_y=u$. The $D-k+1$ colors missing at $x$ lead
+from $y$ to vertices of degree at least $D-k+2$, by the elementary-fan
+lemma. The remaining $k-1-u$ colors on high spokes at $y$ constitute $B$.
+Of the $k-1$ colored spokes at $x$, exactly $u$ have colors outside $B$.
+At each of their endpoints $z$ the number of bad colors other than the
+spoke color is $m_z-1$. Indeed, deleting from the palette the colors of the
+$\sigma_Q(x,z)$ high spokes and the spoke to $x$ leaves precisely these bad colors.
+Disjointness therefore gives
+\begin{equation}\label{badbudget}
+       \sum_{z}(m_z-1)\le k-1-u
+       \quad\text{over these $u$ endpoints.}
+\end{equation}
+If $k-1-u=hu+b$, with $0\le b<u$, convexity of $1/t$ on the positive
+integers gives
+\begin{equation}\label{eta}
+ \eta\ge\max\left\{\frac{k}{u},\,
+        \frac{u-b}{h+1}+\frac b{h+2}+\frac{k-u}{u}\right\}.
+\end{equation}
+Indeed the reciprocal sum is minimized by spending the whole allowance
+and distributing it as evenly as possible, even if that relaxes the
+upper bound $m_z\le u$. Minimizing the right side over $1\le u<k$ gives
+$5/2$ for $k=3,4,5$. For $k\ge6$, Cauchy's inequality in
+\eqref{badbudget}, followed by the arithmetic--geometric mean inequality,
+gives
+\[
+ \eta\ge\frac{u^2}{k-1}+\frac{k}{u}-1
+        \ge 3\left(\frac{k^2}{4(k-1)}\right)^{1/3}-1\ge\frac{13}{5}.
+\]
+The last expression before the inequality increases for $k\ge2$, and at
+$k=6$ the comparison is $27\cdot36/(4\cdot5)>(18/5)^3$.
+
+\paragraph{Recovering Woodall's coefficient.}
+Take $R=(D-2)/2$ and $h=\lceil D/2\rceil$. Use $C_k=(D-k)/k$ for
+$k\ge h$ and $C_k=R$ for $k<h$. At $k\ge h$,
+$(k-1)C_k\le R$ by $(k-2)(2k-D)\ge0$, so every cap is paid. At
+$2\le k<h$, the ordinary count has $Q=D-k+2>h$ and
+$b=C_Q=(k-2)/(D-k+2)\le1$. Here $R\ge(k-1)b$, and $C_k=R$ cannot
+truncate \eqref{pay}. Summing with $\eta\ge2$ gives an additional
+$kb+[R-(k-1)b]\eta\ge2R-(k-2)b\ge D-k$. Thus every vertex of $I$ gets
+at least $D$. Since $\EE>0$, we have $D|I|<(D+R)|W|$, equivalently
+$|I|<w_Dn$. The first bipartite example in Section~\ref{paths} attains
+equality in this calculation when $\EE=0$.
+
+\section{The finite discharging calculation}\label{finite}
+It is convenient to work with the ratio of the two sides. Put
+$\rstar=20371/14630$, so that $\rstar/(1+\rstar)=20371/35001$.
+Our target receipt $T$ may be smaller than $D$. This leaves a surplus of
+$D-T$ at each vertex of $I_D$ to cover the deficit at degree two.
+
+\subsection{Balancing the low degrees}
+Set $B=5/2$, the coefficient of $|I_D|$ in \eqref{pack2} after division
+by two. For $10\le D<320$ choose a rational $\rho\le\rstar$ and put
+\begin{equation}\label{balance}
+ \begin{split}
+ s&=\max\left(0,\frac{B((3-2\rho)D-2)}{D-1-B(2\rho-1)}\right),\qquad T=D-s,\\
+ R&=\rho T-D,\qquad c=(T-2-2R)_+ .
+ \end{split}
+\end{equation}
+Each degree-two recipient gets $2+2R$, since it is the only nonfull
+neighbor of either donor. A full vertex gets $D=T+s$. We choose $s$ in
+\eqref{balance} to ensure $Bc\le (D-1)s$.
+For each application we check that the denominator is positive,
+$0<T\le D$ and $R>0$.
+
+Suppose that every other recipient gets $T$, except for possible shortfalls
+of at most $\ell_d\ge0$ at degrees $d=3,4,5$. To avoid paying twice for the
+same deficit, put $L_d=\max_{d\le j\le5}\ell_j$, $L_6=0$,
+$z_d=L_d-L_{d+1}$ and $u_d=z_d/(D-d+1)$. The sum of these shortfalls
+is at most $\sum_{d=3}^5z_d A_{3d}$. Before using this last bound, the
+accounting gives
+\begin{align*}
+ T|I|&\le(D+R)|W|-2\EE+c|I_2|-s|I_D|+\sum_{d=3}^5z_d A_{3d}\\
+ &\le(D+R)|W|+\left(\frac{Bc}{D-1}-s\right)|I_D|
+     -\left(2-\frac c{D-1}\right)\EE+\sum_{d=3}^5z_d A_{3d}.
+\end{align*}
+Apply \eqref{packd} whenever $z_d>0$, checking the corresponding threshold
+on $D$. Since $D+R=\rho T$ and $\EE>0$, it suffices that
+\begin{equation}\label{globaltest}
+ \rho+\sum_{d=3}^5\frac{(2d^2-d-2)D u_d}{(D-d+2)T}\le\rstar,
+ \qquad \frac c{D-1}+\sum_{d=3}^5 2(d-1)u_d<2 .
+\end{equation}
+These inequalities give the \emph{strict} conclusion $|I|<\rstar|W|$ even
+when some local receipts equal their targets.
+
+\subsection{Checking the receipts}
+We give the inequalities in full so that the finite computation can be
+reproduced from the degree parameters. Write $g(j)=(T-j)_+/j$.
+
+\paragraph{One cutoff.}
+Take the smallest $h\ge3$ for which $(j-1)g(j)\le R$ whenever
+$h\le j\le D$. Use caps $g(j)$ on that interval and $R$ below $h$.
+The basic payment gives every vertex of degree at least $h$ its target.
+For each $3\le k<h$, use each count of Section~\ref{receipts} whose integral
+degree threshold $Q$ is at least $h$. Include the adjacency-lemma bound
+$Q=D$, $\eta\ge k/(k-1)$. For each count minimize the indicated lower bound
+for $\eta$ over $1\le u<k$. Since $b=g(Q)$ satisfies
+$R\ge(Q-1)b\ge(k-1)b$, the additional receipt is at least
+\begin{equation}\label{single}
+              kb+[R-(k-1)b]\eta .
+\end{equation}
+Every bound \eqref{pay} used here is at most $R=C_k$. Take the largest
+receipt over the available counts. The deficit is its shortfall from
+$T-k$, or zero if it suffices. A positive deficit at $k>5$ rejects this
+choice. For the smaller degrees apply \eqref{globaltest}.
+
+\paragraph{Individual caps.}
+Alternatively, take $\rho=\rstar$ and seek caps for which all
+$3\le k<D$ have no shortfall. At a trial $C=C_k$ the basic donor payment
+is at least $\min(C,R/(k-1))$. For an available count with $Q\ge k$, put
+\[
+ p(i)=\min\left(C,\max\left\{\frac{R}{k-1},P_{C_Q}(i)\right\}\right),
+ \qquad 1\le i<k .
+\]
+Here $C_Q=C$ when $Q=k$. The sequence is nonincreasing. When
+$C_Q>R/(k-1)$ the basic bound dominates throughout. For smaller $C_Q$
+the function $P_{C_Q}(i)$ itself is nonincreasing. For either pair lemma with parameters
+$(u,j,a)$ from Section~\ref{receipts}, check
+$(k-a)p(u)+a p(j)\ge T-k$ for all $u$.
+For the bad-color count with $Q=D-k>k$, put
+\[
+ b_u=\max\left(\{0\}\cup
+         \left\{\frac{p(1)-p(i)}{i-1}:2\le i\le u\right\}\right).
+\]
+The payment is at least the larger of $kp(u)$ and
+$(k-u)p(u)+up(1)-(k-1-u)b_u$, since \eqref{badbudget} bounds the
+total number of units $m_z-1$ at the $u$ selected neighbors.
+
+The two pair lemmas may also be used together. Order their common
+thresholds as $k\le Q_0\le Q_1$ and put $b_0=C_{Q_0}$, $b_1=C_{Q_1}$.
+Suppose the counts guarantee at least $D-i$ and $D-j$ places at the
+respective thresholds. Replace $i$ by $\min(i,j)$, because every place
+at the higher threshold also qualifies at the lower one. After reserving
+the $D-k+1$ full places, reserve $k-1-j$ more at the higher threshold and
+then $j-i$ at the lower one. This gives the joint lower bound
+\begin{equation}\label{joint}
+ p(i,j)=\min\!\left(C,\max\!\left\{
+ \frac R{k-1},P_{b_0}(i),P_{b_1}(j),
+ \frac{R-(k-1-j)b_1-(j-i)b_0}{i}\right\}\right).
+\end{equation}
+The last expression uses the actual competing caps $b_0,b_1$, since these
+bound different groups of positions. A larger donor-specific threshold in
+the ordinary count still guarantees the stated number at its common
+threshold.
+
+For the first count, write $u,i,a$ for the maximum, the bound on a selected
+neighbor and the number selected. Write $v,j,b$ for the second count.
+Select exactly $a$ and $b$ neighbors from the respective qualifying sets.
+If their intersection has size $t$, the total payment is at least
+\[
+ t p(i,j)+(a-t)p(i,v)+(b-t)p(u,j)+(k-a-b+t)p(u,v).
+\]
+This is affine in $t$. It suffices to test $t=\max(0,a+b-k)$ and
+$t=\min(a,b)$ for each $1\le u,v<k$. In each of the four calls to
+\eqref{joint} the first argument is reduced to the minimum of the two
+arguments as above.
+
+\paragraph{Finite certificate.}
+The accompanying Python program evaluates the preceding inequalities using
+integers and rational numbers. It accepts a degree $k$ as soon as one of
+the basic, single-count or joint bounds certifies its receipt for every
+allowed parameter. For the single cutoff it first tries $\rho=\rstar$
+with zero shortfalls, then, for $D\ge48$, tries
+$139/100,277/200,69/50,18/13$ with \eqref{globaltest}.
+When individual caps are needed, the program starts at $C_D=0$ and works
+downwards. At degree $k$ it tries $\max(C_{k+1},g(k))$, then tests
+multiples of $1/256$ up to the endpoint $R$. It rechecks all final caps,
+their ordering and each recipient inequality. Soundness requires only the
+resulting witnesses, irrespective of how they were found.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Argument supplying the finite bound & Number of degrees \\
+\midrule
+Woodall's bound, $3\le D\le9$ & 7 \\
+Single cutoff, zero shortfall at degrees $3$ through $5$ & 34 \\
+Individual caps, zero shortfall at degrees $3$ through $5$ & 47 \\
+Single cutoff with Lemma~\ref{smallpack} & 229 \\
+\midrule
+Total, $3\le D\le319$ & 317 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $3\le D\le9$, $w_D\le25/43<20371/35001$. For each of the other
+310 degrees the certificate establishes \eqref{globaltest}. One can see
+where the uniform rational coefficient enters by setting $D=18$, $k=10$
+and $Q=11$. The generalized count gives $\eta\ge10/7$. With
+$\rho=\rstar$, formula~\eqref{balance} gives $s=31/83$, $T=1463/83$ and
+$R=5431/830$. The cap at $Q$ is $b=50/83$, and
+\[
+                    10+10b+(R-9b)\frac{10}{7}=T .
+\]
+Conversely this equality with \eqref{balance} gives $\rho=20371/14630$.
+It describes one tight calculation in this choice of discharging rules.
+
+\section{An analytic bound for every larger degree}\label{tail}
+\begin{proposition}\label{tailprop}
+For $D\ge320$ and every nonempty independent set $I$,
+\begin{equation}\label{tailbound}
+ \frac{|I|}{|W|}<1+\frac5{13}
+     +\frac{15}{26(D-1)}
+     +\frac{43D}{26(D-4)(D-3)} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take $r=5/13$, $R=rD$, $T=D$ and $h=\lceil(1-r)D\rceil$. Use
+$C_k=R$ below $h$ and $C_k=(D-k)/k$ above and at $h$. For $k\ge h$,
+$(k-1)C_k\le D-k\le R$, so $x$ receives at least $D$.
+
+For $3\le k\le rD$ the bad-color count is available at
+$Q=D-k\ge h$. Put $b=k/(D-k)\le r/(1-r)$. As in \eqref{single},
+$R-(k-1)b\ge0$. When $k\ge6$ use $\eta\ge13/5=1/r$. The receipt
+minus $D$ is at least
+\[
+                  k+b\bigl(k-(k-1)/r\bigr).
+\]
+This affine function has values $k$ and $1/(1-r)$ at the two endpoints of
+$[0,r/(1-r)]$, so there is no shortfall. For $k=3,4,5$ use $\eta\ge5/2$.
+The receipt is at least
+\[
+       \tfrac52 R+k-\tfrac{3k-5}{2}\,\frac{k}{D-k}\ge\tfrac52 R ,
+\]
+as the subtracted term is at most $25/(D-5)<3$. Thus at degrees $3,4,5$
+a shortfall of $D/26$ suffices. The exact receipt $2+2R$ at degree two
+leaves a shortfall of at most $3D/13$.
+
+It remains to cover $rD<k<h$. Write $t=k/D$, so $3/8\le t\le5/8$.
+The generalized count at $q=D-k/2-2$ has $q>D/2$ and
+$\lceil q\rceil\ge h$, since $1-5/16-2/D>1-r+1/D$.
+Use $\eta\ge 2k/(k+4)$. At the actual cap the multiplier of $\eta$
+in \eqref{single} is nonnegative. After inserting this lower bound for
+$\eta$, the coefficient of $b$ is $k-(k-1)2k/(k+4)\le0$.
+We may therefore increase $g(\lceil q\rceil)$ to
+$\widehat b=(k+4)/(2D-k-4)$. Multiplying the resulting surplus
+$k+k\widehat b+(R-(k-1)\widehat b)2k/(k+4)-D$
+by $(k+4)(2D-k-4)>0$ gives
+\[
+ kD^2 f(t)-8D^2+(16-8r)Dk+16D-6k^2+8k,
+ \qquad f(t)=4r-2+(3-2r)t-2t^2.
+\]
+The endpoint values of the concave quadratic $f$ on $[3/8,5/8]$ are
+$3/32$ and $63/416$. Hence $kf(t)>rD(3/32)>8$ for $D\ge320$.
+Also $16-8r>6$ and $k\le D$. The surplus is positive.
+
+Finally cover the low-degree shortfalls by \eqref{pack2} and \eqref{packd}
+with $d=5$. In the first bound $|I_D|\le|W|$ by counting incident edges.
+In the second, $H_5\le D|W|/(D-3)$. The total additional coefficient of
+$\EE$ is at most
+\[
+              \frac{3D}{13(D-1)}+\frac{8D}{26(D-4)}<2 ,
+\]
+since both summands decrease and the inequality holds at $320$.
+Substitution into the payment bound, division by $D|W|$ and $\EE>0$ give
+\eqref{tailbound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Section~\ref{finite} handles $3\le D\le319$. Each correction term in
+\eqref{tailbound} decreases in $D$, since the last correction is a positive
+multiple of the decreasing product $(D/(D-4))/(D-3)$. The right side at $D=320$ is
+$22235909/15977434<20371/14630$. Thus $|I|/|W|<\rstar$ for every
+nonempty independent set. Taking a maximum one and converting from
+$|I|/|W|$ to $|I|/n$ proves the result. The remaining comparisons follow
+by cross multiplication.
+\end{proof}
+
+The upper bound for $|I|/n$ obtained from \eqref{tailbound} tends to
+$18/31$. The asymptotic theorem of Cao and Chen \cite{cc20} gives the
+stronger limiting upper coefficient $1/2$.
+
+\section{A matching identity and a subcubic consequence}\label{matching}
+In a $D$-edge-coloring of $G-e$ let $m_c(S)$ be the number of vertices of
+$S$ missing color $c$, and let $e_c(W)$ count the edges of color $c$ with
+both ends in $W$. The edges of color $c$ form a matching. Counting their
+ends on each side gives, separately for every color,
+\begin{equation}\label{coloreq}
+     |I|-|W|=m_c(I)-m_c(W)-2e_c(W).
+\end{equation}
+Indeed all $|I|-m_c(I)$ matched vertices on the independent side have
+their partners in $W$. Summing over the colors and restoring $e$, or
+directly counting the degrees on the two sides of $G$, yields
+\[
+ D(|I|-|W|)
+  =\sum_{x\in I}(D-d(x))-\sum_{y\in W}(D-d(y))-2\EE .
+\]
+
+For $x\in I$ and $y\in N(x)$ there is a useful lower bound
+$\EE\ge D-d(x)+1$ \cite[Claim 1 and its application]{pang}.
+To see it, color $G-xy$ and fix a color $b$ missing at $y$. For each color
+$a$ missing at $x$, the alternating $(a,b)$-component of $x$ must contain
+$y$, since an interchange could otherwise complete the coloring. The path
+from $x$ to $y$ starts in color $b$ and ends in color $a$, so it has even
+length. Until it first uses a $W$-edge it alternates between $I$ and $W$.
+It must use such an edge to end in $W$, and the first one has even index
+and color $a$. Distinct choices of $a$ give distinct internal edges.
+
+\begin{corollary}\label{subcubic}
+In a $3$-critical graph put $i_2=|I_2|$ and let $w_2$ count the vertices
+of degree two in $W$. If $|I|>n/2$, then $i_2-w_2\ge7$ for odd $n$ and
+$i_2-w_2\ge10$ for even $n$. In particular $\alpha(G)\le n/2$ whenever
+$n_2\le6$.
+\end{corollary}
+
+\begin{proof}
+The degree-sum identity becomes $3(|I|-|W|)=i_2-w_2-2\EE$.
+If $|I|>|W|$, then $i_2>0$, and applying the alternating-path bound to
+a degree-two vertex in $I$ gives $\EE\ge2$. The positive integer
+$|I|-|W|$ is at least one at odd order and at least two at even order.
+Substitution gives the claimed thresholds.
+\end{proof}
+
+\paragraph{Computational checks.}
+The exact rational comparisons in Section~\ref{finite} form the finite
+part of the proof. Section~\ref{tail} proves the infinite range by
+inequalities in $D$ and $k$. The accompanying program also checks the
+endpoint signs and the displayed polynomial identity there. Separately,
+it tests the graph inequalities on 61 critical examples, including odd
+cycles as degree-two reference cases, split complete bipartite graphs, and
+27 non-overfull subcubic graphs from the census of Chen and Shan \cite{cs}.
+The tests enumerate 511 maximum independent sets and validate one coloring
+after each of 9,587 single-edge deletions. Seven further graphs serve as
+noncritical controls. Of 3,110 tested short Kierstead paths, 206 have
+repeated missing colors. These counts describe the examples. The
+multiplicity assertion for arbitrary critical graphs follows from
+Proposition~\ref{packing}.
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, posed the problem,
+directed the proof strategy, and take responsibility for the content of the
+paper. AI assistants (Codex and Antigravity) contributed to proof
+exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{bcgs}
+G. Brinkmann, S. A. Choudum, S. Gr\"unewald and E. Steffen,
+\mref{10.1112/S0024609399006645}{Bounds for the independence number of critical graphs},
+\emph{Bull. London Math. Soc.} \textbf{32} (2000), no.~2, 137--140.
+
+\bibitem{ccfirst}
+Y. Cao and G. Chen,
+\mref{10.1016/j.jctb.2020.04.004}{On the average degree of edge chromatic critical graphs},
+\emph{J. Combin. Theory Ser. B} \textbf{147} (2021), 299--338.
+\href{https://math.gsu.edu/gchen/files/2018/CaoChen2018-1.pdf}{Authors' manuscript}.
+
+\bibitem{cc20}
+Y. Cao and G. Chen,
+\mref{10.1016/j.jctb.2020.07.007}{On the average degree of edge chromatic critical graphs II},
+\emph{J. Combin. Theory Ser. B} \textbf{145} (2020), 470--486.
+\href{https://math.gsu.edu/gchen/files/2018/CC2018Nov18-.pdf}{Authors' manuscript}.
+
+\bibitem{ccjll}
+Y. Cao, G. Chen, S. Jiang, H. Liu and F. Lu,
+\mref{10.1016/j.disc.2019.02.014}{Average degrees of edge-chromatic critical graphs},
+\emph{Discrete Math.} \textbf{342} (2019), no.~6, 1613--1623.
+\arxiv{1708.01279}.
+
+\bibitem{ccjs}
+Y. Cao, G. Chen, G. Jing and S. Shan,
+\mref{10.1002/jgt.22825}{Independence number of edge-chromatic critical graphs},
+\emph{J. Graph Theory} \textbf{101} (2022), no.~2, 288--310.
+\arxiv{1805.05996}.
+
+\bibitem{over}
+Y. Cao, G. Chen, G. Jing and S. Shan,
+\mref{10.1137/21M1432776}{The overfullness of graphs with small minimum degree and large maximum degree},
+\emph{SIAM J. Discrete Math.} \textbf{36} (2022), no.~3, 2258--2270.
+
+\bibitem{ccs}
+Y. Cao, G. Chen and S. Shan, $\Delta$-critical graphs with a vertex of degree 2,
+preprint (2020), \arxiv{2005.12909}.
+
+\bibitem{cfs}
+G. Chen, F. Folz and S. Shan, Sharp bounds for the Overfull Conjecture in
+graphs and multigraphs, preprint (2026), \arxiv{2611.32763}.
+
+\bibitem{cs}
+L. Chen and S. Shan, A characterization of edge-chromatic $3$-critical
+graphs, preprint (2026), \arxiv{2606.27131}.
+
+\bibitem{gs99}
+S. Gr\"unewald and E. Steffen,
+\mref{10.1002/(SICI)1097-0118(199901)30:1<27::AID-JGT4>3.0.CO;2-Z}{Chromatic-index-critical graphs of even order},
+\emph{J. Graph Theory} \textbf{30} (1999), no.~1, 27--36.
+
+\bibitem{gs04}
+S. Gr\"unewald and E. Steffen,
+\mref{10.1002/jgt.10141}{Independent sets and 2-factors in edge-chromatic-critical graphs},
+\emph{J. Graph Theory} \textbf{45} (2004), no.~2, 113--118.
+
+\bibitem{lz06}
+R. Luo and Y. Zhao,
+\mref{10.1016/j.disc.2006.03.040}{A note on Vizing's independence number conjecture of edge chromatic critical graphs},
+\emph{Discrete Math.} \textbf{306} (2006), no.~15, 1788--1790.
+
+\bibitem{lz09}
+R. Luo and Y. Zhao,
+\mref{10.1016/j.disc.2008.06.019}{An application of Vizing and Vizing-like adjacency lemmas to Vizing's Independence Number Conjecture of edge chromatic critical graphs},
+\emph{Discrete Math.} \textbf{309} (2009), no.~9, 2925--2929.
+
+\bibitem{lz11}
+R. Luo and Y. Zhao,
+\mref{10.1002/jgt.20552}{A new upper bound for the independence number of edge chromatic critical graphs},
+\emph{J. Graph Theory} \textbf{68} (2011), no.~3, 202--212.
+
+\bibitem{miao}
+L. Miao,
+\href{https://combinatorialpress.com/ars-articles/volume-098-ars-articles/on-the-independence-number-of-edge-chromatic-critical-graphs/}{On the independence number of edge chromatic critical graphs},
+\emph{Ars Combin.} \textbf{98} (2011), 471--481.
+
+\bibitem{pang}
+S. Pang, L. Miao, W. Song and Z. Miao,
+\mref{10.7151/dmgt.1753}{On the independence number of edge chromatic critical graphs},
+\emph{Discuss. Math. Graph Theory} \textbf{34} (2014), no.~3, 577--584.
+
+\bibitem{qi}
+L. Qi, W. Zhao and L. Miao,
+\href{https://www.ort.shu.edu.cn/EN/10.15960/j.cnki.issn.1007-6093.2025.01.019}{The lower limit of the independence number in edge chromatic critical graphs},
+\emph{Oper. Res. Trans.} \textbf{29} (2025), no.~1, 225--231.
+
+\bibitem{steffen}
+E. Steffen,
+\href{https://ajc.maths.uq.edu.au/pdf/71/ajc_v71_p153.pdf}{Approximating Vizing's independence number conjecture},
+\emph{Australas. J. Combin.} \textbf{71} (2018), no.~1, 153--160.
+\arxiv{1609.00808}.
+
+\bibitem{v65}
+V. G. Vizing,
+\href{https://www.tu-ilmenau.de/fileadmin/Bereiche/MN/komgra/BackMatterWiley.pdf}{Critical graphs with a given chromatic class},
+\emph{Diskret. Analiz} \textbf{5} (1965), 9--17.
+
+\bibitem{v68}
+V. G. Vizing,
+\mref{10.1070/RM1968v023n06ABEH001252}{Some unsolved problems in graph theory},
+\emph{Russian Math. Surveys} \textbf{23} (1968), no.~6, 125--141.
+
+\bibitem{wood07}
+D. R. Woodall,
+\mref{10.1002/jgt.20259}{The average degree of an edge-chromatic critical graph II},
+\emph{J. Graph Theory} \textbf{56} (2007), no.~3, 194--218.
+
+\bibitem{wood11}
+D. R. Woodall,
+\mref{10.1002/jgt.20493}{The independence number of an edge-chromatic critical graph},
+\emph{J. Graph Theory} \textbf{66} (2011), no.~2, 98--103.
+\end{thebibliography}
+\end{document}

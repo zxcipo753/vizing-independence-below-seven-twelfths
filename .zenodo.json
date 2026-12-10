@@ -1,0 +1,21 @@
+{
+  "title": "An independence bound below seven twelfths for edge-chromatic critical graphs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Every finite simple connected edge-Δ-critical graph of order n and maximum degree Δ ≥ 3 satisfies α(G) &lt; (20371/35001)n &lt; 7n/12. The bound allows vertices of degree two.</p><p>For an independent set I, let W be its complement and I<sub>j</sub> its vertices of degree j. Counting two-edge paths with multiplicity gives 2(Δ − 1)|I<sub>2</sub>| ≤ 5|I<sub>Δ</sub>| + 2e(G[W]) for every Δ ≥ 9. This inequality yields an exact rational discharging bound for 3 ≤ Δ ≤ 319. An analytic estimate covers all Δ ≥ 320 and gives an upper coefficient tending to 18/31.</p>",
+  "creators": [
+    {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"},
+    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"}
+  ],
+  "publication_date": "2026-12-10",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "edge coloring",
+    "edge-chromatic critical graphs",
+    "independence number",
+    "Vizing's independence number conjecture",
+    "discharging"
+  ]
+}
