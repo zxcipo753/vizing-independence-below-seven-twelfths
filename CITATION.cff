@@ -10,6 +10,7 @@ authors:
     orcid: "https://orcid.org/0009-0009-2486-2485"
     email: qianpeng@student.unimelb.edu.au
 version: "1.0.0"
+doi: "10.5281/zenodo.25060046"
 date-released: "2026-12-10"
 repository-code: "https://github.com/zxcipo753/vizing-independence-below-seven-twelfths"
 license:
@@ -17,6 +18,7 @@ license:
   - MIT
 preferred-citation:
   type: unpublished
+  doi: "10.5281/zenodo.25060046"
   title: "An independence bound below seven twelfths for edge-chromatic critical graphs"
   authors:
     - family-names: Wu

@@ -2,6 +2,8 @@
 
 **Peiwei Wu and Qian Peng** · December 10, 2026
 
+**Cite this preprint** · [DOI 10.5281/zenodo.25060046](https://doi.org/10.5281/zenodo.25060046)
+
 [Read the paper (PDF)](vizing_independence_below_seven_twelfths.pdf) · [LaTeX source](vizing_independence_below_seven_twelfths.tex) · [Exact verifier](verify_vizing_indep.py)
 
 For every finite simple connected edge-$\Delta$-critical graph $G$ of order $n$ and maximum degree $\Delta\ge3$, the paper proves
